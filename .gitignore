@@ -1,0 +1,40 @@
+# macOS artifacts
+.DS_Store
+
+# Swift build and package artifacts
+.build/
+.swiftpm/
+*.resolved
+build/
+
+
+# Xcode
+DerivedData/
+
+# CMake/native build scratch directories
+.native-build/
+
+# Python bytecode
+**/__pycache__/
+*.pyc
+*.pyo
+
+# Native XCFramework binary artifacts (2 GB+; rebuild with ./scripts/build_*.sh and restage into Frameworks/)
+# The Frameworks/README.md is kept as a placeholder and build instructions.
+Frameworks/WebRTC.xcframework/
+Frameworks/libmediasoupclient.xcframework/
+
+# Build and test logs
+*.log
+build_output*.txt
+
+# ==========================================
+# INTERNAL / NOT FOR PUBLIC RELEASE
+# ==========================================
+
+# Internal parity status, smoke test plans, runtime checklists, and publish plans
+# These are developer working documents and must not appear in public releases.
+IOS_APP_SMOKE_TEST_PLAN.md
+IOS_PARITY_STATUS.md
+IOS_RUNTIME_VALIDATION_CHECKLIST.md
+STANDALONE_PUBLISH_PLAN.md
