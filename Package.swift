@@ -48,7 +48,7 @@ var clibCxxSettings: [CXXSetting] = []
 var wrapperSwiftSettings: [SwiftSetting] = []
 var wrapperLinkerSettings: [LinkerSetting] = []
 var testLinkerSettings: [LinkerSetting] = []
-var clibUnsafeCxxFlags: [String] = ["-std=gnu++20"]
+var clibUnsafeCxxFlags: [String] = []
 
 products.append(
     .library(
@@ -70,6 +70,24 @@ if hasWebRTCBinary {
     clibCSettings.append(.define("WEBRTC_MAC", to: "1"))
     clibCxxSettings.append(.define("WEBRTC_MAC", to: "1"))
     wrapperSwiftSettings.append(.define("MSC_HAVE_WEBRTC_BINARY"))
+
+}
+
+if hasLibmediasoupClientBinary {
+    clibCSettings.append(.define("MSC_HAVE_LIBMEDIASOUPCLIENT_BINARY", to: "1"))
+    clibCxxSettings.append(.define("MSC_HAVE_LIBMEDIASOUPCLIENT_BINARY", to: "1"))
+    wrapperSwiftSettings.append(.define("MSC_HAVE_LIBMEDIASOUPCLIENT_BINARY"))
+
+}
+
+if hasWebRTCBinary && hasLibmediasoupClientBinary && enableRealLibmediasoupBinding {
+    clibDependencies.append("LibMediasoupClientBinary")
+    wrapperDependencies.append("LibMediasoupClientBinary")
+    clibCSettings.append(.define("MSC_HAVE_REAL_LIBMEDIASOUPCLIENT_BINDING", to: "1"))
+    clibCxxSettings.append(.define("MSC_HAVE_REAL_LIBMEDIASOUPCLIENT_BINDING", to: "1"))
+    wrapperSwiftSettings.append(.define("MSC_HAVE_REAL_LIBMEDIASOUPCLIENT_BINDING"))
+    wrapperLinkerSettings.append(.linkedLibrary("c++"))
+    wrapperLinkerSettings.append(.linkedFramework("VideoToolbox"))
 
     let webRTCSourceCandidates = [
         ProcessInfo.processInfo.environment["WEBRTC_SRC_ROOT"],
@@ -117,12 +135,6 @@ if hasWebRTCBinary {
             clibUnsafeCxxFlags.append(contentsOf: ["-I", abseilRoot])
         }
     }
-}
-
-if hasLibmediasoupClientBinary {
-    clibCSettings.append(.define("MSC_HAVE_LIBMEDIASOUPCLIENT_BINARY", to: "1"))
-    clibCxxSettings.append(.define("MSC_HAVE_LIBMEDIASOUPCLIENT_BINARY", to: "1"))
-    wrapperSwiftSettings.append(.define("MSC_HAVE_LIBMEDIASOUPCLIENT_BINARY"))
 
     let libmediasoupHeaders = firstHeadersPath(inXCFramework: "libmediasoupclient.xcframework")
         ?? frameworksRoot
@@ -151,16 +163,6 @@ if hasLibmediasoupClientBinary {
             clibUnsafeCxxFlags.append(contentsOf: ["-I", libsdptransformHeaders])
         }
     }
-}
-
-if hasWebRTCBinary && hasLibmediasoupClientBinary && enableRealLibmediasoupBinding {
-    clibDependencies.append("LibMediasoupClientBinary")
-    wrapperDependencies.append("LibMediasoupClientBinary")
-    clibCSettings.append(.define("MSC_HAVE_REAL_LIBMEDIASOUPCLIENT_BINDING", to: "1"))
-    clibCxxSettings.append(.define("MSC_HAVE_REAL_LIBMEDIASOUPCLIENT_BINDING", to: "1"))
-    wrapperSwiftSettings.append(.define("MSC_HAVE_REAL_LIBMEDIASOUPCLIENT_BINDING"))
-    wrapperLinkerSettings.append(.linkedLibrary("c++"))
-    wrapperLinkerSettings.append(.linkedFramework("VideoToolbox"))
 }
 
 targets.append(
@@ -226,5 +228,6 @@ let package = Package(
         .macOS(.v13)
     ],
     products: products,
-    targets: targets
+    targets: targets,
+    cxxLanguageStandard: .gnucxx20
 )
