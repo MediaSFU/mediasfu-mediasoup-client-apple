@@ -7,7 +7,10 @@ let packageRoot = URL(fileURLWithPath: #filePath).deletingLastPathComponent()
 let frameworksRoot = packageRoot.appendingPathComponent("Frameworks")
 
 func frameworkExists(_ name: String) -> Bool {
-    fileManager.fileExists(atPath: frameworksRoot.appendingPathComponent(name).path)
+    let frameworkPath = frameworksRoot.appendingPathComponent(name)
+    let infoPlistPath = frameworkPath.appendingPathComponent("Info.plist").path
+    return fileManager.fileExists(atPath: frameworkPath.path)
+        && fileManager.fileExists(atPath: infoPlistPath)
 }
 
 func firstHeadersPath(inXCFramework name: String) -> String? {
