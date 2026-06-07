@@ -6,6 +6,7 @@
 .swiftpm/
 *.resolved
 build/
+.artifacts/
 
 
 # Xcode
