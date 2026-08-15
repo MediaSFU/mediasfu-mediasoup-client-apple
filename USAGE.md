@@ -1,6 +1,8 @@
 # MediaSFU Apple Mediasoup Client Usage Guide
 
-This package provides a standalone Swift Package Manager (SwiftPM) library for mediasoup/WebRTC client integration on Apple platforms. It handles the native device configurations, RTCPeerConnection transports, and media tracks.
+This package provides a standalone Swift Package Manager (SwiftPM) library for mediasoup/WebRTC client integration on Apple platforms. It handles native mediasoup device loading, WebRTC transports, producers, consumers, and media tracks.
+
+Most applications should use [`mediasfu-apple-sdk`](https://github.com/MediaSFU/mediasfu-apple-sdk), which includes the hosted MediaSFU UI and wires this native client for you. Use this package directly only for custom native mediasoup integrations.
 
 ## Package Layout
 
@@ -15,7 +17,7 @@ Add the package dependency to your `Package.swift` file:
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/MediaSFU/mediasfu-mediasoup-client-apple.git", from: "1.0.0")
+    .package(url: "https://github.com/MediaSFU/mediasfu-mediasoup-client-apple.git", from: "0.1.3")
 ]
 ```
 
@@ -36,22 +38,22 @@ If your application needs direct access to WebRTC symbols, you can also link:
 .product(name: "WebRTCBinary", package: "mediasfu-mediasoup-client-apple")
 ```
 
-## Native Binaries Integration
+## Native Binaries
 
-By default, the package builds using stub mock classes so that the package can compile on any platform (including simulator and macOS) without requiring heavy binary dependencies. 
+The published Swift package uses hosted XCFrameworks. Normal consumers do not need to stage frameworks manually.
 
-To enable real media transport and capture pipelines, you must stage the pre-compiled XCFrameworks:
+Maintainers working from a source checkout can stage local XCFrameworks under `Frameworks/`:
 
 1. Stage the binary frameworks under the `Frameworks/` directory:
    * `Frameworks/WebRTC.xcframework`
    * `Frameworks/libmediasoupclient.xcframework`
 
-2. Compile or build your target with the real-binding flag enabled:
+2. Build with the real-binding flag enabled:
    ```sh
    MEDIA_SFU_ENABLE_REAL_LIBMEDIASOUPCLIENT_BINDING=1 swift build
    ```
 
-Without this flag, the stub-backed classes are linked instead.
+Without local XCFrameworks, use the published package tag instead of a source checkout.
 
 ## Detailed Integration Flow
 

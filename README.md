@@ -1,20 +1,20 @@
 # MediaSFU Mediasoup Client for Apple Platforms
 
-This package is the native Apple-side mediasoup/WebRTC bridge for MediaSFU's iOS and iPadOS integration.
+This package is the native Apple-side mediasoup/WebRTC bridge used by MediaSFU's iOS and iPadOS SDK.
 
-It exposes a unified Swift API that bridges native `libmediasoupclient` (C++) and Google WebRTC into Apple platforms, allowing developers to create highly-optimized, low-latency audio/video rooms.
+Most app developers should install the higher-level [`mediasfu-apple-sdk`](https://github.com/MediaSFU/mediasfu-apple-sdk) package instead. Use this package directly only if you are building custom mediasoup signaling and transport integration.
 
 ## Features
 
 - **Swift Wrapper API**: Exposes clean Swift classes for `Device`, `SendTransport`, `RecvTransport`, `Producer`, `Consumer`, `DataProducer`, and `DataConsumer` structures.
-- **Prebuilt Native Bridge**: Ships a hosted `MediaSFUMediasoupClient.xcframework` so Swift consumers do not compile ObjC++, WebRTC headers, or libmediasoupclient locally.
+- **Prebuilt Native Bridge**: Ships hosted XCFrameworks so Swift consumers do not compile ObjC++, WebRTC headers, or libmediasoupclient locally.
 - **Unified WebRTC Linking**: Exposes `WebRTCBinary` alongside the client framework so downstream bridge packages can link the matching WebRTC runtime.
 - **Broad Codec Coverage**: Supports Opus audio, VP8, VP9, and H.264 video.
 - **Platform Support**: Supports iOS (v15+) and iPadOS.
 
 ## Installation
 
-Refer to [USAGE.md](USAGE.md) for detailed installation instructions using Swift Package Manager (SwiftPM), the binary distribution model, and maintainer-only source rebuild commands.
+Refer to [USAGE.md](USAGE.md) for Swift Package Manager installation and direct native-client examples.
 
 ## Architecture
 
@@ -36,9 +36,9 @@ Public SwiftPM consumers install hosted binary artifacts by default:
 
 That keeps the install path small and predictable for Apple developers. Maintainers still have a source rebuild path when native artifacts need to be refreshed.
 
-## Maintainer Native Artifact Workflow
+## Maintainers: Native Artifact Workflow
 
-Maintainers can rebuild the native stack locally with the included helper scripts:
+Maintainers can rebuild the native stack locally with the included helper scripts. App developers do not need these steps when using the published Swift package.
 
 * **Build WebRTC**: `scripts/build_webrtc_ios.sh`
 * **Build libmediasoupclient**: `scripts/build_libmediasoupclient_ios.sh`
