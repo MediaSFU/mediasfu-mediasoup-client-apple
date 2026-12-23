@@ -56,6 +56,10 @@ export DEPOT_TOOLS_PATH="/path/to/depot_tools"
 ./scripts/build_webrtc_ios.sh
 ```
 
+## Versions
+
+- **0.1.4**: `import MediaSFUMediasoupClient` works. In 0.1.3 the download had no module description, so Xcode could not find `MSCDevice`. The compiled code is the same as in 0.1.3.
+
 ## License
 
 This project is licensed under the MIT License - see the LICENSE file for details.

@@ -17,7 +17,7 @@ Add the package dependency to your `Package.swift` file:
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/MediaSFU/mediasfu-mediasoup-client-apple.git", from: "0.1.3")
+    .package(url: "https://github.com/MediaSFU/mediasfu-mediasoup-client-apple.git", from: "0.1.4")
 ]
 ```
 
@@ -48,9 +48,15 @@ Maintainers working from a source checkout can stage local XCFrameworks under `F
    * `Frameworks/WebRTC.xcframework`
    * `Frameworks/libmediasoupclient.xcframework`
 
-2. Build with the real-binding flag enabled:
+2. Use the source manifest and build with the real-binding flag enabled:
    ```sh
+   cp Package.source.swift Package.swift
    MEDIA_SFU_ENABLE_REAL_LIBMEDIASOUPCLIENT_BINDING=1 swift build
+   ```
+
+3. After making the XCFramework, add its module description, or nobody can `import` it:
+   ```sh
+   ./scripts/add_module_description.sh .artifacts/MediaSFUMediasoupClient.xcframework
    ```
 
 Without local XCFrameworks, use the published package tag instead of a source checkout.
