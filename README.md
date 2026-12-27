@@ -56,6 +56,8 @@ export DEPOT_TOOLS_PATH="/path/to/depot_tools"
 ./scripts/build_webrtc_ios.sh
 ```
 
+**More from MediaSFU:** [SDKs with finished video rooms](https://mediasfu.com/docs/sdks/) · [Sign language](https://mediasfu.com/sign-language) (an avatar signs what people say) · [Meeting Assist](https://mediasfu.com/meeting-assist) (live translation, captions and AI notes in your Zoom, Teams or Google Meet calls)
+
 ## Versions
 
 - **0.1.4**: `import MediaSFUMediasoupClient` works. In 0.1.3 the download had no module description, so Xcode could not find `MSCDevice`. The compiled code is the same as in 0.1.3.
